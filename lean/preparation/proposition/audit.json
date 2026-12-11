@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The one-edge case and totals equal to two are retained. The perturbative expansion starts at one edge, and a smaller total gives no positive split.",
+      "clause": "edge-count-and-totals",
+      "conclusion": "Every permitted size and total vector enters the same all-tree root assertion.",
+      "definitions": "Each value of the total vector represents the sum of the two positive trace-exponent parts on its labelled edge.",
+      "dependencies": "Finite index types encode the source labels, with zero-based Lean indices in bijection with the paper’s edge labels.",
+      "hypotheses": "Both lower bounds are explicit antecedents. The bounds agree with the lower indices of the outer sums in Equation Two point Eighteen.",
+      "nonvacuity": "There is a permissible vector for each positive edge count, given by taking every total equal to two.",
+      "quantifiers": "The proposition quantifies over every natural edge count and every vector of natural edge totals on that many indices.",
+      "scope_and_credit": "The outer ranges originate in the planar expansion of Fiol, Martínez-Montoya and Rios Fukelman. The source authors settle the one-edge case.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At one edge the two vertices are joined and each direction appears. At three edges the sum contains both the path and the star.",
+      "clause": "directed-edge-labelled-trees",
+      "conclusion": "Each element of the filter is exactly a directed edge-labelled tree on the specified named vertices.",
+      "definitions": "Distinct endpoints exclude loops. Injectivity of unordered endpoint pairs excludes repeated edges. The graph with the resulting edge set is a tree.",
+      "dependencies": "The construction uses finite enumeration, symmetric unordered pairs and the simple graph tree predicate.",
+      "hypotheses": "The vertex set has one more element than the edge index type. Connectedness and acyclicity are required of the graph on that entire vertex set.",
+      "nonvacuity": "The path on consecutive vertices gives a tree in the filter for every permitted size.",
+      "quantifiers": "For each permitted size, the finite sum ranges over every ordered pair of endpoint maps on the edge indices.",
+      "scope_and_credit": "Section Two point One and Equation Two point Eighteen prescribe the directed edge labelling. Vertex naming changes the tree sum by a uniform factorial.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A total of two contributes one at each end. The endpoint convention matches the trace assignment on printed page eight.",
+      "clause": "positive-splits-and-vertex-masses",
+      "conclusion": "Each edge contributes its total across its two endpoints and each vertex mass equals its sum of incident parts.",
+      "definitions": "The outgoing end receives the total minus the split and the incoming end receives the split. Their incident sums give the vertex mass and the two counts give its degree.",
+      "dependencies": "Finite interval products enumerate the splits and disjoint incoming and outgoing edge filters support the mass sum.",
+      "hypotheses": "Every split lies between one and the total minus one inclusive. The edge totals are at least two.",
+      "nonvacuity": "The vector of ones lies in the product of split intervals. Every vertex has positive mass because the tree is connected with at least two vertices.",
+      "quantifiers": "For each tree the sum traverses all split vectors, with the interval condition imposed at every edge index.",
+      "scope_and_credit": "The split and endpoint rules come from Section Two point One of the original paper and are used in its Section Two point Two mass definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A part of one gives a factorial of zero equal to one. At mass equal to degree, the first denominator is the factorial of two.",
+      "clause": "vertex-factor",
+      "conclusion": "The two filtered endpoint products and the initial mass factor give the coefficient of Equation Two point Fifteen.",
+      "definitions": "The factorial of mass minus one is divided by the factorial of mass minus degree plus two. For each part the factorial of twice the part is divided by the product of the factorials of the part minus one and the part.",
+      "dependencies": "Natural factorials are coerced to complex numbers before division. The valid input bounds ensure that natural subtraction gives the written factorial arguments.",
+      "hypotheses": "Incident parts are positive and every vertex is incident to an edge, so the mass is at least the positive degree. Every factorial denominator is positive.",
+      "nonvacuity": "All values of this real weight embedded in the complex numbers are strictly positive on the permitted summands.",
+      "quantifiers": "The correlator factor is evaluated for each vertex in each summand and includes one endpoint factor for every incident part.",
+      "scope_and_credit": "Equation Two point Fifteen is the correlator convention used by the original authors, who apply it to every vertex in the planar free energy.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equal totals contribute with the repeated-total factorials in coefficient extraction. Every vertex, including the leaves, receives its factor.",
+      "clause": "planar-tree-sum-and-coefficient",
+      "conclusion": "The resulting polynomial is a nonzero scalar multiple of the specified formal coefficient of the planar free energy, with the automorphism weights represented by the labelled tree count.",
+      "definitions": "Each edge supplies the binomial of twice its total and twice its split. Each vertex supplies its factorial factor times a polynomial whose nonconstant term has degree equal to its mass and sign given by degree parity.",
+      "dependencies": "In Equation Two point Eighteen the common prefactors depend on the edge count and the total multiset. Naming vertices gives a factorial, and permuting edge labels gives equal terms for the distinct arrangements of this multiset.",
+      "hypotheses": "The physical coupling sign is fixed by Equation Two point Seventeen. Homogeneity permits setting the first normalized coupling to one. The total vector fixes the formal odd zeta factors.",
+      "nonvacuity": "The contribution at zero from every split and tree equals the product of positive correlator and binomial factors. A nonempty tree and split family makes the aggregate nonzero.",
+      "quantifiers": "Fix any allowed total vector, sum over every directed edge-labelled tree and split, and multiply the factors for every edge and every vertex inside each summand.",
+      "scope_and_credit": "The introduction and Appendix A of the source support coefficientwise grouping. Equations Two point Seventeen through Two point Nineteen specify the full vertex product used here.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero is excluded as a root by the positive constant coefficient. At one, every tree has a leaf contributing a vanishing factor, so the root condition is attained.",
+      "clause": "unit-circle-zero-implication",
+      "conclusion": "The conclusion requires modulus one for each root, without a converse condition on points of the unit circle.",
+      "definitions": "The polynomial root predicate is evaluation equal to zero. The norm on the complex numbers is the absolute value used in the unit-circle condition.",
+      "dependencies": "Complex polynomial evaluation and the norm give the identical condition in the normalized coupling ratio of Section Two point Two.",
+      "hypotheses": "The antecedent requires a zero of the complete physical aggregate defined on the stated domain.",
+      "nonvacuity": "The aggregate is a nonzero polynomial and the point one satisfies its root premise on each allowed input.",
+      "quantifiers": "After the size and all totals have been chosen, the implication holds for every complex test point.",
+      "scope_and_credit": "The direction is the unit-circle assertion of Conjecture Two. The source authors prove the one-edge boundary and give finite checks, and the recorded single-tree refutations concern different polynomials.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "d1aa80db9561fdb7bcc50b7d3b8f79d399a45e306dba525c7bf4f920175bb9c6",
+  "repository": "lean4human/L4H-20261211-142023-220D-LeeYangPropertyForPlanarTreeSums",
+  "reviewer_operation": "site-review-3Jf0yQtQ1x637z5j1QfrMNCH1Bomkl1smOT-xq_k4_0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The introduction describes one polynomial for each product of odd zeta values and the opening of Section Two point Two asks about summing the contributions of different trees of the same size in the planar free energy. The two explicit conjectures on printed page fourteen distinguish the individual and aggregate assertions. Equations Two point Fifteen through Two point Nineteen determine the tree range, splits, weights, parity and all-vertex product, and Appendix A gives the coefficient grouping. The reviewed clauses cover the full positive size range, all edge totals and placements, every split and vertex factor, and the complex-root implication of the aggregate. Labelling and omitting the common nonzero prefactor preserve the roots.",
+  "source_digest": "e24096ff5c2bdb91649ee63b0d6e6e204e8982b6f4fb3c4165b72b5582be85e4",
+  "target_id": "proposition"
+}

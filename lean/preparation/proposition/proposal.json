@@ -1,0 +1,107 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Fix an integer $m\\ge 1$ and integers $n_1,\\ldots,n_m\\ge 2$.",
+      "id": "edge-count-and-totals",
+      "lean_fragment": "∀ (m : ℕ), 1 ≤ m →\n    ∀ (n : Fin m → ℕ), (∀ i, 2 ≤ n i) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\mathcal T_m$ be all directed edge-labelled trees on the vertex set $\\{0,\\ldots,m\\}$ with edges labelled $1,\\ldots,m$. Each edge has a chosen direction, and forgetting the directions and edge labels gives a simple undirected tree.",
+      "id": "directed-edge-labelled-trees",
+      "lean_fragment": "let trees : Finset ((Fin m → Fin (m + 1)) × (Fin m → Fin (m + 1))) :=\n      Finset.univ.filter fun endpoints =>\n        (∀ i, endpoints.1 i ≠ endpoints.2 i) ∧\n        Function.Injective (fun i => s(endpoints.1 i, endpoints.2 i)) ∧\n        (SimpleGraph.fromEdgeSet\n          (Set.range fun i => s(endpoints.1 i, endpoints.2 i))).IsTree",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a tree $T\\in\\mathcal T_m$, sum over splits $k=(k_1,\\ldots,k_m)$ with $1\\le k_i<n_i$. Give the source of edge $i$ the part $n_i-k_i$ and its target the part $k_i$. At vertex $v$, let $d_v$ be the degree, $a_{v,1},\\ldots,a_{v,d_v}$ the incident parts, and $M_v=\\sum_{j=1}^{d_v}a_{v,j}$ their sum.",
+      "id": "positive-splits-and-vertex-masses",
+      "lean_fragment": "let splits : Finset (Fin m → ℕ) :=\n      Fintype.piFinset (fun i => Finset.Icc 1 (n i - 1))\n    let partFactor (a : ℕ) : ℂ :=\n      (Nat.factorial (2 * a) : ℂ) /\n        ((Nat.factorial (a - 1) : ℂ) * (Nat.factorial a : ℂ))\n    let ensemble : Polynomial ℂ :=\n      ∑ endpoints ∈ trees, ∑ k ∈ splits,\n        let outgoing (v : Fin (m + 1)) := Finset.univ.filter (fun i => endpoints.1 i = v)\n        let incoming (v : Fin (m + 1)) := Finset.univ.filter (fun i => endpoints.2 i = v)\n        let degree (v : Fin (m + 1)) := (outgoing v).card + (incoming v).card\n        let mass (v : Fin (m + 1)) :=\n          (∑ i ∈ outgoing v, (n i - k i)) + (∑ i ∈ incoming v, k i)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The vertex factor is\n$$\nV_v=\\frac{(M_v-1)!}{(M_v-d_v+2)!}\n\\prod_{j=1}^{d_v}\\frac{(2a_{v,j})!}{(a_{v,j}-1)!\\,a_{v,j}!}.\n$$",
+      "id": "vertex-factor",
+      "lean_fragment": "let partFactor (a : ℕ) : ℂ :=\n      (Nat.factorial (2 * a) : ℂ) /\n        ((Nat.factorial (a - 1) : ℂ) * (Nat.factorial a : ℂ))\n    let ensemble : Polynomial ℂ :=\n      ∑ endpoints ∈ trees, ∑ k ∈ splits,\n        let outgoing (v : Fin (m + 1)) := Finset.univ.filter (fun i => endpoints.1 i = v)\n        let incoming (v : Fin (m + 1)) := Finset.univ.filter (fun i => endpoints.2 i = v)\n        let degree (v : Fin (m + 1)) := (outgoing v).card + (incoming v).card\n        let mass (v : Fin (m + 1)) :=\n          (∑ i ∈ outgoing v, (n i - k i)) + (∑ i ∈ incoming v, k i)\n        let vertexFactor (v : Fin (m + 1)) : ℂ :=\n          ((Nat.factorial (mass v - 1) : ℂ) /\n            (Nat.factorial (mass v - degree v + 2) : ℂ)) *\n          (∏ i ∈ outgoing v, partFactor (n i - k i)) *\n          (∏ i ∈ incoming v, partFactor (k i))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Form the sum over trees\n$$\nS_n(x)=\n\\sum_{T\\in\\mathcal T_m}\n\\sum_{\\substack{1\\le k_i<n_i\\\\1\\le i\\le m}}\n\\left(\\prod_{i=1}^{m}\\binom{2n_i}{2k_i}\\right)\n\\prod_{v=0}^{m} V_v\\bigl(1+(-1)^{d_v}x^{M_v}\\bigr).\n$$\n\nUp to a nonzero scalar, $S_n$ is the coefficient of the product $\\prod_{i=1}^m Z_{2n_i-1}$ in the planar free energy evaluated at $\\widetilde\\lambda_1=1$ and $\\widetilde\\lambda_2=x$. Here $Z_{2n_i-1}$ is the formal symbol for the corresponding odd zeta value. The edge labels run over all assignments of the totals to the edges. Counting trees on a named vertex set incorporates the automorphism weights of the unlabelled expansion up to the common scalar.",
+      "id": "planar-tree-sum-and-coefficient",
+      "lean_fragment": "let ensemble : Polynomial ℂ :=\n      ∑ endpoints ∈ trees, ∑ k ∈ splits,\n        let outgoing (v : Fin (m + 1)) := Finset.univ.filter (fun i => endpoints.1 i = v)\n        let incoming (v : Fin (m + 1)) := Finset.univ.filter (fun i => endpoints.2 i = v)\n        let degree (v : Fin (m + 1)) := (outgoing v).card + (incoming v).card\n        let mass (v : Fin (m + 1)) :=\n          (∑ i ∈ outgoing v, (n i - k i)) + (∑ i ∈ incoming v, k i)\n        let vertexFactor (v : Fin (m + 1)) : ℂ :=\n          ((Nat.factorial (mass v - 1) : ℂ) /\n            (Nat.factorial (mass v - degree v + 2) : ℂ)) *\n          (∏ i ∈ outgoing v, partFactor (n i - k i)) *\n          (∏ i ∈ incoming v, partFactor (k i))\n        C (∏ i : Fin m, (Nat.choose (2 * n i) (2 * k i) : ℂ)) *\n          (∏ v : Fin (m + 1),\n            C (vertexFactor v) * (1 + C ((-1 : ℂ) ^ degree v) * X ^ mass v))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The conjecture asserts that for every $m,n_1,\\ldots,n_m$ as above and every $z\\in\\mathbb C$, if $S_n(z)=0$ then $|z|=1$.",
+      "id": "unit-circle-zero-implication",
+      "lean_fragment": "∀ z : ℂ, ensemble.IsRoot z → ‖z‖ = 1",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-869423f024c0f85adcc268a8fd264424f1396386",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target represents every directed edge-labelled tree on a fixed finite vertex set, assigns each permitted split to its edge endpoints, and forms the polynomial with the physical weights from the planar expansion. It states the unit-circle assertion for every coefficient in the scope of the conjecture.",
+      "credit": "Bartomeu Fiol, Jairo Martínez-Montoya and Alan Rios Fukelman posed the second conjecture in their 2020 paper. They derived the physical tree weights, proved the one-edge case using the Lakatos–Losonczi criterion, and reported finite checks in Appendix A. Lee and Yang supplied the unit-circle theorem used for fixed splits.",
+      "motivation": "The planar free energy for the two-node supersymmetric quiver is a sum of tree contributions. The conjecture asks whether the polynomial accompanying each formal product of odd zeta values has all its complex zeros on the unit circle after the contributions of every tree of the prescribed size are combined.",
+      "statement": "Conjecture Two states, “If we sum the polynomials of all the trees with the same number of edges, the resulting polynomial still has the Lee-Yang property.” The formulation here uses the planar free-energy expansion described at the beginning of Section Two point Two and collects the coefficients of products of odd zeta values in that expansion.\n\nForm the sum over trees\n$$\nS_n(x)=\n\\sum_{T\\in\\mathcal T_m}\n\\sum_{\\substack{1\\le k_i<n_i\\\\1\\le i\\le m}}\n\\left(\\prod_{i=1}^{m}\\binom{2n_i}{2k_i}\\right)\n\\prod_{v=0}^{m} V_v\\bigl(1+(-1)^{d_v}x^{M_v}\\bigr).\n$$\n\nUp to a nonzero scalar, $S_n$ is the coefficient of the product $\\prod_{i=1}^m Z_{2n_i-1}$ in the planar free energy evaluated at $\\widetilde\\lambda_1=1$ and $\\widetilde\\lambda_2=x$. Here $Z_{2n_i-1}$ is the formal symbol for the corresponding odd zeta value. The edge labels run over all assignments of the totals to the edges. Counting trees on a named vertex set incorporates the automorphism weights of the unlabelled expansion up to the common scalar.\n\nThe conjecture asserts that for every $m,n_1,\\ldots,n_m$ as above and every $z\\in\\mathbb C$, if $S_n(z)=0$ then $|z|=1$.",
+      "title": "Fiol, Martínez-Montoya and Rios Fukelman’s second Lee–Yang conjecture on sums over trees"
+    },
+    "zh": {
+      "contribution": "Lean 目标枚举指定顶点集上所有定向边标号树，把每个允许拆分的两份总量分给对应的边端，再按平面展开的物理权重求和。目标断言猜想所涉每个系数多项式的全部复零点都在单位圆上。",
+      "credit": "Bartomeu Fiol、Jairo Martínez-Montoya 和 Alan Rios Fukelman 在二〇二〇年的论文中提出第二个猜想，推导了树的物理权重，用拉卡托什与洛松齐的判据证明了单边情形，并在附录甲报告了有限阶检验。固定拆分的单位圆性质使用李和杨的结果。",
+      "motivation": "双节点超对称箭图理论的平面自由能可按树的贡献展开。猜想询问，把指定边数的所有树的贡献合并后，每个奇数点泽塔值形式乘积所对应的多项式，其全部复零点是否都在单位圆上。",
+      "statement": "原文猜想二提出：“如果把边数相同的所有树的多项式相加，所得多项式仍具有李–杨性质。”这里按照第二点二节开头所描述的平面自由能展开表述，收集该展开中奇数点的泽塔值乘积所对应的系数。\n\n定义树多项式之和\n$$\nS_n(x)=\n\\sum_{T\\in\\mathcal T_m}\n\\sum_{\\substack{1\\le k_i<n_i\\\\1\\le i\\le m}}\n\\left(\\prod_{i=1}^{m}\\binom{2n_i}{2k_i}\\right)\n\\prod_{v=0}^{m} V_v\\bigl(1+(-1)^{d_v}x^{M_v}\\bigr).\n$$\n\n将奇数点的泽塔值记为形式符号，并在平面自由能展开中置 $\\widetilde\\lambda_1=1$、$\\widetilde\\lambda_2=x$。乘积 $\\prod_{i=1}^m Z_{2n_i-1}$ 的系数与 $S_n$ 相差一个非零常数因子。遍历边标号涵盖了将这些总量分配给边的所有方式。在指定顶点集上计数时，无标号展开的自同构权重由标号计数体现，整体只相差同一个常数因子。\n\n猜想断言，对上述任意 $m,n_1,\\ldots,n_m$ 以及任意 $z\\in\\mathbb C$，若 $S_n(z)=0$，则 $|z|=1$。",
+      "title": "Fiol、Martínez-Montoya 和 Rios Fukelman 关于树多项式之和的第二个李–杨猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-142023-220D-LeeYangPropertyForPlanarTreeSums",
+  "review_scope": {
+    "boundary_cases": "The smallest allowed edge count is one, and a total of two permits exactly the split into two ones. Every vertex of a nontrivial tree is incident to an edge. Its incident-part sum is at least its degree, so each factorial index agrees with ordinary integer arithmetic on the allowed data.",
+    "correspondence": {
+      "conclusion": "For every permitted edge count and every vector of edge totals, any complex zero of the resulting all-tree polynomial has complex modulus one.",
+      "correspondence": "Named vertex labels multiply the directed edge-labelled contribution by the factorial of the vertex count. Coefficient extraction runs over the distinct permutations of the edge totals. Edge relabelling gives identical sums for these permutations, and the remaining external factors depend only on the multiset. The coefficient and the Lean polynomial differ by a common nonzero scalar.",
+      "definitions": "Equations Two point Fifteen to Two point Nineteen give the positive splits, binomial factors, correlator factorials, the degree-parity coupling factor at every vertex, and the sum over directed edge-labelled trees. Appendix A gives the grouping by the formal zeta monomial.",
+      "hypotheses": "The edge count is positive, every edge total is at least two, every split has two positive parts, and the endpoints present a simple undirected tree after forgetting their orientation and edge labels. The physical mixed-edge sign is negative and the first normalized coupling is one.",
+      "reviewer": "site-review-3Jf0yQtQ1x637z5j1QfrMNCH1Bomkl1smOT-xq_k4_0",
+      "scope": "The frozen statement uses the planar free-energy specialization described at the opening of Section Two point Two. The all-vertex product comes from Equations Two point Seventeen to Two point Nineteen. Equation Two point Thirty-One prints a product over only as many vertices as edges and does not specify an omitted vertex. The one-edge result and finite-order checks are credited to the source authors.",
+      "source_statement": "Fiol, Martínez-Montoya and Rios Fukelman, arXiv version two, Section Two point Two, Conjecture Two, printed page fourteen. The opening of that section explicitly refers to the sum of the planar free-energy contributions from different trees of the same size. The introduction on printed page three says a polynomial accompanies each product of odd zeta values."
+    },
+    "dependencies": "Mathlib provides finite sums and products, simple graph trees, natural factorial and binomial coefficients, and polynomial roots over the complex numbers. The mathematical correspondence uses the cited planar expansion and formal coefficient grouping.",
+    "domains": "The finite edge and vertex indices name edges and vertices. Positive totals and parts are represented by naturals with the stated bounds. The polynomial and its test points are complex, and unit radius is expressed using the complex norm.",
+    "nonvacuity": "A path on the named vertices and the splits giving each target endpoint one are always available. At zero the vertex polynomials contribute their positive correlator factors, so the aggregate has positive constant coefficient. The leaf factors vanish at one.",
+    "preparer": "site-publication-869423f024c0f85adcc268a8fd264424f1396386",
+    "reviewer": "site-review-3Jf0yQtQ1x637z5j1QfrMNCH1Bomkl1smOT-xq_k4_0",
+    "source_sha256": "e24096ff5c2bdb91649ee63b0d6e6e204e8982b6f4fb3c4165b72b5582be85e4",
+    "target_digest": "6eff30ae212c61a64d3196d17a39ee81e9d02c49bc15ce86bde9cd81f98133bd"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Bartomeu Fiol",
+      "Jairo Martínez-Montoya",
+      "Alan Rios Fukelman"
+    ],
+    "locator": "Conjecture Two in Section Two point Two, on printed page fourteen and PDF page fifteen. The opening of that section on printed page twelve identifies the sum as the sum of planar free-energy tree contributions.",
+    "path": "README.md",
+    "prior_credit": "Fiol, Martínez-Montoya and Rios Fukelman posed Conjecture Two, derived the weighted planar free-energy expansion, and recorded their checks in Appendix A. The one-edge case follows from their argument using the Lakatos–Losonczi criterion in Section Two point Two.",
+    "revision": "869423f024c0f85adcc268a8fd264424f1396386",
+    "sha256": "e24096ff5c2bdb91649ee63b0d6e6e204e8982b6f4fb3c4165b72b5582be85e4"
+  },
+  "source_digest": "e24096ff5c2bdb91649ee63b0d6e6e204e8982b6f4fb3c4165b72b5582be85e4",
+  "sources": {
+    "README.md": {
+      "sha256": "e24096ff5c2bdb91649ee63b0d6e6e204e8982b6f4fb3c4165b72b5582be85e4"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\nopen Finset Polynomial SimpleGraph\n\ndef wishpool_target_prop : Prop := by\n  classical\n  exact\n    ∀ (m : ℕ), 1 ≤ m →\n    ∀ (n : Fin m → ℕ), (∀ i, 2 ≤ n i) →\n    let trees : Finset ((Fin m → Fin (m + 1)) × (Fin m → Fin (m + 1))) :=\n      Finset.univ.filter fun endpoints =>\n        (∀ i, endpoints.1 i ≠ endpoints.2 i) ∧\n        Function.Injective (fun i => s(endpoints.1 i, endpoints.2 i)) ∧\n        (SimpleGraph.fromEdgeSet\n          (Set.range fun i => s(endpoints.1 i, endpoints.2 i))).IsTree\n    let splits : Finset (Fin m → ℕ) :=\n      Fintype.piFinset (fun i => Finset.Icc 1 (n i - 1))\n    let partFactor (a : ℕ) : ℂ :=\n      (Nat.factorial (2 * a) : ℂ) /\n        ((Nat.factorial (a - 1) : ℂ) * (Nat.factorial a : ℂ))\n    let ensemble : Polynomial ℂ :=\n      ∑ endpoints ∈ trees, ∑ k ∈ splits,\n        let outgoing (v : Fin (m + 1)) := Finset.univ.filter (fun i => endpoints.1 i = v)\n        let incoming (v : Fin (m + 1)) := Finset.univ.filter (fun i => endpoints.2 i = v)\n        let degree (v : Fin (m + 1)) := (outgoing v).card + (incoming v).card\n        let mass (v : Fin (m + 1)) :=\n          (∑ i ∈ outgoing v, (n i - k i)) + (∑ i ∈ incoming v, k i)\n        let vertexFactor (v : Fin (m + 1)) : ℂ :=\n          ((Nat.factorial (mass v - 1) : ℂ) /\n            (Nat.factorial (mass v - degree v + 2) : ℂ)) *\n          (∏ i ∈ outgoing v, partFactor (n i - k i)) *\n          (∏ i ∈ incoming v, partFactor (k i))\n        C (∏ i : Fin m, (Nat.choose (2 * n i) (2 * k i) : ℂ)) *\n          (∏ v : Fin (m + 1),\n            C (vertexFactor v) * (1 + C ((-1 : ℂ) ^ degree v) * X ^ mass v))\n    ∀ z : ℂ, ensemble.IsRoot z → ‖z‖ = 1\n",
+    "state": "preparing",
+    "target_digest": "6eff30ae212c61a64d3196d17a39ee81e9d02c49bc15ce86bde9cd81f98133bd"
+  },
+  "target_id": "proposition"
+}
