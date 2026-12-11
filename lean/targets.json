@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-142023-220D-LeeYangPropertyForPlanarTreeSums",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Conjecture Two states, “If we sum the polynomials of all the trees with the same number of edges, the resulting polynomial still has the Lee-Yang property.” The formulation here uses the planar free-energy expansion described at the beginning of Section Two point Two and collects the coefficients of products of odd zeta values in that expansion.\n\nForm the sum over trees\n$$\nS_n(x)=\n\\sum_{T\\in\\mathcal T_m}\n\\sum_{\\substack{1\\le k_i<n_i\\\\1\\le i\\le m}}\n\\left(\\prod_{i=1}^{m}\\binom{2n_i}{2k_i}\\right)\n\\prod_{v=0}^{m} V_v\\bigl(1+(-1)^{d_v}x^{M_v}\\bigr).\n$$\n\nUp to a nonzero scalar, $S_n$ is the coefficient of the product $\\prod_{i=1}^m Z_{2n_i-1}$ in the planar free energy evaluated at $\\widetilde\\lambda_1=1$ and $\\widetilde\\lambda_2=x$. Here $Z_{2n_i-1}$ is the formal symbol for the corresponding odd zeta value. The edge labels run over all assignments of the totals to the edges. Counting trees on a named vertex set incorporates the automorphism weights of the unlabelled expansion up to the common scalar.\n\nThe conjecture asserts that for every $m,n_1,\\ldots,n_m$ as above and every $z\\in\\mathbb C$, if $S_n(z)=0$ then $|z|=1$.",
+          "title": "Fiol, Martínez-Montoya and Rios Fukelman’s second Lee–Yang conjecture on sums over trees",
+          "value": "The conjecture asks whether the Lee–Yang property holds for each coefficient obtained by summing the contributions of all trees with the prescribed number of edges in the planar free energy."
+        },
+        "zh": {
+          "statement": "原文猜想二提出：“如果把边数相同的所有树的多项式相加，所得多项式仍具有李–杨性质。”这里按照第二点二节开头所描述的平面自由能展开表述，收集该展开中奇数点的泽塔值乘积所对应的系数。\n\n定义树多项式之和\n$$\nS_n(x)=\n\\sum_{T\\in\\mathcal T_m}\n\\sum_{\\substack{1\\le k_i<n_i\\\\1\\le i\\le m}}\n\\left(\\prod_{i=1}^{m}\\binom{2n_i}{2k_i}\\right)\n\\prod_{v=0}^{m} V_v\\bigl(1+(-1)^{d_v}x^{M_v}\\bigr).\n$$\n\n将奇数点的泽塔值记为形式符号，并在平面自由能展开中置 $\\widetilde\\lambda_1=1$、$\\widetilde\\lambda_2=x$。乘积 $\\prod_{i=1}^m Z_{2n_i-1}$ 的系数与 $S_n$ 相差一个非零常数因子。遍历边标号涵盖了将这些总量分配给边的所有方式。在指定顶点集上计数时，无标号展开的自同构权重由标号计数体现，整体只相差同一个常数因子。\n\n猜想断言，对上述任意 $m,n_1,\\ldots,n_m$ 以及任意 $z\\in\\mathbb C$，若 $S_n(z)=0$，则 $|z|=1$。",
+          "title": "Fiol、Martínez-Montoya 和 Rios Fukelman 关于树多项式之和的第二个李–杨猜想",
+          "value": "该猜想询问，把平面自由能中所有具有指定边数的树的贡献相加后，所得展开的每个系数是否都具有李–杨性质。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Bartomeu Fiol",
+          "Jairo Martínez-Montoya",
+          "Alan Rios Fukelman"
+        ],
+        "locator": "Conjecture Two in Section Two point Two, on printed page fourteen and PDF page fifteen. The opening of that section on printed page twelve identifies the sum as the sum of planar free-energy tree contributions.",
+        "path": "README.md",
+        "prior_credit": "Fiol, Martínez-Montoya and Rios Fukelman posed Conjecture Two, derived the weighted planar free-energy expansion, and recorded their checks in Appendix A. The one-edge case follows from their argument using the Lakatos–Losonczi criterion in Section Two point Two.",
+        "revision": "869423f024c0f85adcc268a8fd264424f1396386",
+        "sha256": "e24096ff5c2bdb91649ee63b0d6e6e204e8982b6f4fb3c4165b72b5582be85e4"
+      },
+      "state": "preparing",
+      "target_digest": "6eff30ae212c61a64d3196d17a39ee81e9d02c49bc15ce86bde9cd81f98133bd"
+    }
+  }
 }
