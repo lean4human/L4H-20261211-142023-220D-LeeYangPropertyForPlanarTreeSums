@@ -24,6 +24,30 @@
           "value": "该猜想询问，把平面自由能中所有具有指定边数的树的贡献相加后，所得展开的每个系数是否都具有李–杨性质。"
         }
       },
+      "review": {
+        "boundary_cases": "The smallest allowed edge count is one, and a total of two permits exactly the split into two ones. Every vertex of a nontrivial tree is incident to an edge. Its incident-part sum is at least its degree, so each factorial index agrees with ordinary integer arithmetic on the allowed data.",
+        "correspondence": {
+          "conclusion": "For every permitted edge count and every vector of edge totals, any complex zero of the resulting all-tree polynomial has complex modulus one.",
+          "correspondence": "Named vertex labels multiply the directed edge-labelled contribution by the factorial of the vertex count. Coefficient extraction runs over the distinct permutations of the edge totals. Edge relabelling gives identical sums for these permutations, and the remaining external factors depend only on the multiset. The coefficient and the Lean polynomial differ by a common nonzero scalar.",
+          "definitions": "Equations Two point Fifteen to Two point Nineteen give the positive splits, binomial factors, correlator factorials, the degree-parity coupling factor at every vertex, and the sum over directed edge-labelled trees. Appendix A gives the grouping by the formal zeta monomial.",
+          "hypotheses": "The edge count is positive, every edge total is at least two, every split has two positive parts, and the endpoints present a simple undirected tree after forgetting their orientation and edge labels. The physical mixed-edge sign is negative and the first normalized coupling is one.",
+          "reviewer": "site-review-3Jf0yQtQ1x637z5j1QfrMNCH1Bomkl1smOT-xq_k4_0",
+          "scope": "The frozen statement uses the planar free-energy specialization described at the opening of Section Two point Two. The all-vertex product comes from Equations Two point Seventeen to Two point Nineteen. Equation Two point Thirty-One prints a product over only as many vertices as edges and does not specify an omitted vertex. The one-edge result and finite-order checks are credited to the source authors.",
+          "source_statement": "Fiol, Martínez-Montoya and Rios Fukelman, arXiv version two, Section Two point Two, Conjecture Two, printed page fourteen. The opening of that section explicitly refers to the sum of the planar free-energy contributions from different trees of the same size. The introduction on printed page three says a polynomial accompanies each product of odd zeta values."
+        },
+        "dependencies": "Mathlib provides finite sums and products, simple graph trees, natural factorial and binomial coefficients, and polynomial roots over the complex numbers. The mathematical correspondence uses the cited planar expansion and formal coefficient grouping.",
+        "domains": "The finite edge and vertex indices name edges and vertices. Positive totals and parts are represented by naturals with the stated bounds. The polynomial and its test points are complex, and unit radius is expressed using the complex norm.",
+        "evidence": {
+          "audit_sha256": "b6290837d11c38487829e3917bab7ae7523961468bd2cc9dac9f165b2064e077",
+          "owner_pull_request": 1,
+          "proposal_sha256": "d1aa80db9561fdb7bcc50b7d3b8f79d399a45e306dba525c7bf4f920175bb9c6"
+        },
+        "nonvacuity": "A path on the named vertices and the splits giving each target endpoint one are always available. At zero the vertex polynomials contribute their positive correlator factors, so the aggregate has positive constant coefficient. The leaf factors vanish at one.",
+        "preparer": "site-publication-869423f024c0f85adcc268a8fd264424f1396386",
+        "reviewer": "site-review-3Jf0yQtQ1x637z5j1QfrMNCH1Bomkl1smOT-xq_k4_0",
+        "source_sha256": "e24096ff5c2bdb91649ee63b0d6e6e204e8982b6f4fb3c4165b72b5582be85e4",
+        "target_digest": "6eff30ae212c61a64d3196d17a39ee81e9d02c49bc15ce86bde9cd81f98133bd"
+      },
       "source": {
         "authors": [
           "Bartomeu Fiol",
@@ -36,7 +60,7 @@
         "revision": "869423f024c0f85adcc268a8fd264424f1396386",
         "sha256": "e24096ff5c2bdb91649ee63b0d6e6e204e8982b6f4fb3c4165b72b5582be85e4"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "6eff30ae212c61a64d3196d17a39ee81e9d02c49bc15ce86bde9cd81f98133bd"
     }
   }
